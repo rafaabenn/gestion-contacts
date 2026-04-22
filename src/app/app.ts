@@ -1,12 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FormulaireContact } from './formulaire-contact/formulaire-contact';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  imports: [FormulaireContact],
+  template: `
+  <h1>Gestionnaire de Contacts</h1>
+  <app-formulaire-contact></app-formulaire-contact>
+  
+  `
 })
 export class App {
-  protected readonly title = signal('gestion-contacts');
+  title = 'gestion-contacts';
 }
