@@ -60,7 +60,7 @@
 </section>
 -->
 
-<!--Partie D-->
+<!--
 <section>
   <h3>Two-Way Binding - Aperçu en temps réel</h3>
   <input [(ngModel)]="nom" placeholder="Nom complet">
@@ -68,7 +68,6 @@
   <input [(ngModel)]="telephone" placeholder="Téléphone">
   <input [(ngModel)]="age" type="number" placeholder="Âge">
 
-  <!-- Aperçu en temps réel -->
   <div>
     <h4>Aperçu :</h4>
     <p><strong>{{ nom }}</strong></p>
@@ -76,3 +75,15 @@
     <p>Age : {{ age }} ans</p>
   </div>
 </section>
+-->
+
+<div>
+  <h2>Ajouter un Contact</h2>
+  <input [(ngModel)]="nom" placeholder="Nom complet *">
+  <input [(ngModel)]="email" type="email" placeholder="Email *">
+  <input [(ngModel)]="telephone" placeholder="Téléphone">
+  
+  <button (click)="sauvegarder()">
+    Ajouter le contact
+  </button>
+</div>

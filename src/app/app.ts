@@ -1,17 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component} from '@angular/core';
 import { FormulaireContact } from './formulaire-contact/formulaire-contact';
-
-
+import { ListeContacts } from './liste-contacts/liste-contacts';  
+import { Contact } from './contact.interface';
 @Component({
   selector: 'app-root',
-  styleUrl: './app.css',
-  imports: [FormulaireContact],
-  template: `
-  <h1>Gestionnaire de Contacts</h1>
-  <app-formulaire-contact></app-formulaire-contact>
-  
-  `
+  templateUrl:'./app.html',
+  imports:[FormulaireContact,ListeContacts],
+  styleUrl: './app.css'
 })
 export class App {
-  title = 'gestion-contacts';
+  title='gestion-contacts';
 }

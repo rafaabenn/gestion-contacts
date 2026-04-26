@@ -1,61 +1,75 @@
+import { Component ,output,EventEmitter} from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormsModule, NgModel } from '@angular/forms';
-
+import { Contact } from '../contact.interface';
 
 @Component({
   selector: 'app-formulaire-contact',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule,CommonModule],
   templateUrl: './formulaire-contact.html',
   styleUrl: './formulaire-contact.css',
 })
-
 export class FormulaireContact {
   /*
   titre: string = 'Formulaire de contact';
   version: string = 'Angular 20';
-  //properties for interpolation
-  prenom: string ='Ahmed';
-  note: number=17;
-  notes: number[] = [14,16,18,12,17];
-  dateAujourdhui: string = new Date().toLocaleDateString('fr-FR');
-  //properties for property binding
+  prenom :string = 'Ahmed';
+  note: number = 17;
+  notes:number[]=[14,16,18,12,17];
+  dateAujourdhui:string = new Date().toLocaleDateString('fr-FR');
   imageUrl: string = 'https://picsum.photos/200/100';
   boutonActif: boolean = false;
   tailleTexte: number = 18;
   classeCSS: string = 'alerte-info';
-  //properties for event binding
-  compteur: number = 0;
-  couleurBouton: string = 'blue';
-  texteInput: string = '';
+  compteur:number = 0;
+  couleurBouton: string='';
+  texteInput :string= '';
 
   incrementer(): void{
     this.compteur++;
   }
 
-  decrementer(): void{
-    if (this.compteur > 0) {
-      this.compteur--;
-    }
+  decrementer():void{
+    if(this.compteur >0) this.compteur--;
   }
 
-  reinitialiser(): void{
+  reinitialiser():void {
     this.compteur = 0;
   }
 
-  changerCouleur(c: string): void{
-    this.couleurBouton = c;
+  changerCouleur(c:string) :void{
+    this.couleurBouton=c;
   }
-
-  onFrappe(event: Event): void{
+  
+  onFrappe(event: Event):void{
     const input = event.target as HTMLInputElement;
     this.texteInput = input.value;
-  } 
-  */
+  }
+*/
 
-  //properties for two-way binding
-  nom: string = '';
-  email: string = '';
-  telephone: string = '';
-  age: number = 0;
+
+  nom:string='';
+  email:string='';
+  telephone: string='';
+  //age:number=0;
+
+  contactSauvegarde = output<Contact>();
+
+  sauvegarder():void{
+    if(this.nom.trim() && this.email.trim()){
+      this.contactSauvegarde.emit({
+        nom: this.nom,
+        email:this.email,
+        telephone:this.telephone
+      });
+      this.nom=this.email=this.telephone='';
+    }
+    else{
+      alert('Veillez remplir le nom et l\'email.');
+    }
+  }
+
+
+
+
 }
