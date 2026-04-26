@@ -1,14 +1,14 @@
-import { Component ,output,EventEmitter} from '@angular/core';
+import { Component , Output, EventEmitter} from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { Contact } from '../contact.interface';
 
 @Component({
   selector: 'app-formulaire-contact',
-  imports: [FormsModule,CommonModule],
+  imports: [FormsModule],
   templateUrl: './formulaire-contact.html',
   styleUrl: './formulaire-contact.css',
 })
+
 export class FormulaireContact {
   /*
   titre: string = 'Formulaire de contact';
@@ -53,10 +53,10 @@ export class FormulaireContact {
   telephone: string='';
   //age:number=0;
 
-  contactSauvegarde = output<Contact>();
+  @Output() contactSauvegarde = new EventEmitter<Contact>();
 
-  sauvegarder():void{
-    if(this.nom.trim() && this.email.trim()){
+  sauvegarder(): void {
+    if(this.nom.trim() && this.email.trim()) {
       this.contactSauvegarde.emit({
         nom: this.nom,
         email:this.email,
@@ -68,8 +68,4 @@ export class FormulaireContact {
       alert('Veillez remplir le nom et l\'email.');
     }
   }
-
-
-
-
 }

@@ -1,5 +1,28 @@
 <div>
-    <h2>Liste des contacts({{contacts.length}})</h2>
-    <p>aucun contact pour le moment.</p>
-    
+  <h2>Liste des Contacts ({{ contacts.length }})</h2>
+
+  <input [(ngModel)]="recherche" placeholder="🔍 Rechercher un contact..." />
+  <p>{{ contactsFiltres.length }} résultat(s)</p>
+
+  @if (nombreAjouts > 0) {
+    <p>{{ nombreAjouts }} contact(s) ajouté(s) depuis le chargement</p>
+  }
+  <small>Liste chargée à : {{ dateChargement }}</small>
+
+  @if (contacts.length === 0) {
+    <p>Aucun contact pour le moment.</p>
+  } @else {
+    <ul>
+      @for (c of contactsFiltres; track c.email; let i = $index) {
+        <li>
+          <span>{{ i + 1 }}.</span>
+          <strong> {{ c.nom }} </strong> — {{ c.email }}
+          @if (c.telephone) {
+            <small> | {{ c.telephone }}</small>
+          }
+          <button (click)="supprimer(i)">❌</button>
+        </li>
+      }
+    </ul>
+  }
 </div>
