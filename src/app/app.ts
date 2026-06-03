@@ -1,49 +1,52 @@
+// src/app/app.component.ts
 import { Component, OnInit } from '@angular/core';
-import { FormulaireContact } from './formulaire-contact/formulaire-contact';
-import { ListeContacts } from './liste-contacts/liste-contacts';
+import { FormulaireContactComponent } from './formulaire-contact/formulaire-contact';
+import { ListeContactsComponent } from './liste-contacts/liste-contacts';
 import { Contact } from './contact.interface';
 
 @Component({
   selector: 'app-root',
-  imports: [FormulaireContact, ListeContacts],
-  template: `
-    <header>
-      <h1>🔍 Gestionnaire de Contacts</h1>
-      <span>{{ messageStatut }}</span>
-    </header>
-
-    <app-formulaire-contact
-      (contactSauvegarde)="ajouterContact($event)">
-    </app-formulaire-contact>
-
-    <app-liste-contacts
-      [contacts]="mesContacts"
-      (contactSupprime)="supprimerContact($event)">
-    </app-liste-contacts>
-  `
+  standalone: true,
+  imports: [FormulaireContactComponent, ListeContactsComponent],
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
 })
 export class App implements OnInit {
+
   mesContacts: Contact[] = [];
 
-  ngOnInit(): void {
-    this.mesContacts = [
-      { nom: 'Rafaa Bennour',  email: 'rafaa.bennour@example.com',  telephone: '0600000001' },
-      { nom: 'Yahya Larza',  email: 'yahya.larza@example.com', telephone: '0600000002' },
-    ];
-    console.log('App initialisé avec', this.mesContacts.length, 'contacts');
-  }
-
-  ajouterContact(contact: Contact): void {
-    this.mesContacts = [...this.mesContacts, contact];  // new ref → triggers ngOnChanges
-  }
-
-  supprimerContact(index: number): void {
-    this.mesContacts = this.mesContacts.filter((_, i) => i !== index);
+  // Statistiques calculées
+  get nombreContacts(): number {
+    return this.mesContacts.length;
   }
 
   get messageStatut(): string {
-    const n = this.mesContacts.length;
-    if (n === 0) return 'Carnet vide';
-    return n === 1 ? '1 contact' : `${n} contacts`;
+    if (this.mesContacts.length === 0) return 'Carnet vide';
+    if (this.mesContacts.length === 1) return '1 contact';
+    return `${this.mesContacts.length} contacts`;
+  }
+
+  // constructor vide (pas de service ici dans le TP2)
+  constructor() {}
+
+  ngOnInit(): void {
+    // Pré-remplir avec 2 contacts de démo
+    this.mesContacts = [
+      { nom: 'Ali Benali', email: 'ali@example.com', telephone: '0600000001' },
+      { nom: 'Sara Alami', email: 'sara@example.com', telephone: '0600000002' },
+    ];
+    console.log('AppComponent initialisé avec', this.mesContacts.length, 'contacts');
+  }
+
+  // Reçoit le contact émis par FormulaireContact via @Output
+  ajouterContact(contact: Contact): void {
+    this.mesContacts = [...this.mesContacts, contact]; // nouveau tableau !
+    console.log('Contact ajouté :', contact);
+  }
+
+  // Reçoit l'index émis par ListeContacts via @Output
+  supprimerContact(index: number): void {
+    this.mesContacts = this.mesContacts.filter((_, i) => i !== index);
+    console.log(`Contact ${index} supprimé. Reste : ${this.mesContacts.length}`);
   }
 }

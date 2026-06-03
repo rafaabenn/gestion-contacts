@@ -1,44 +1,32 @@
-import { Component,Input, Output, EventEmitter, OnInit, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
+// src/app/liste-contacts/liste-contacts.component.ts
+import {
+  Component, Input, Output, EventEmitter,
+  OnInit, OnChanges, OnDestroy, SimpleChanges
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Contact } from '../contact.interface';
 
 @Component({
   selector: 'app-liste-contacts',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './liste-contacts.html',
-  styleUrl: './liste-contacts.css',
 })
-export class ListeContacts implements OnInit, OnChanges, OnDestroy {
-    @Input()  contacts: Contact[] = [];
-    @Output() contactSupprime = new EventEmitter<number>();
+export class ListeContactsComponent implements OnInit, OnChanges, OnDestroy {
 
-    dateChargement: string = '';
-    nombreAjouts: number = 0;
-    recherche: string = '';
+  // ── @Input : reçoit le tableau depuis le parent ────────────
+  @Input() contacts: Contact[] = [];
 
-    constructor() {
-      console.log('[1] constructor() appelé');
-    }
+  // ── @Output : notifie le parent pour supprimer ─────────────
+  @Output() contactSupprime = new EventEmitter<number>();
 
-    ngOnInit(): void {
-    console.log('[2] ngOnInit() appelé');
-    this.dateChargement = new Date().toLocaleTimeString('fr-FR');
-  }
+  // ── Propriétés internes ────────────────────────────────────
+  dateChargement: string = '';
+  nombreAjouts: number = 0;
+  recherche: string = '';
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['contacts']) {
-      const { previousValue, currentValue, firstChange } = changes['contacts'];
-      console.log('ngOnChanges() — premier appel ?', firstChange);
-      console.log('  Avant :', previousValue?.length ?? 0, 'contact(s)');
-      console.log('  Après :', currentValue?.length ?? 0, 'contact(s)');
-      if (!firstChange) this.nombreAjouts++;
-    }
-  }
-
-  ngOnDestroy(): void {
-    console.log('[3] ngOnDestroy() — nettoyage');
-  }
-
+  // ── Propriété calculée : liste filtrée ─────────────────────
   get contactsFiltres(): Contact[] {
     if (!this.recherche.trim()) return this.contacts;
     const terme = this.recherche.toLowerCase();
@@ -48,10 +36,41 @@ export class ListeContacts implements OnInit, OnChanges, OnDestroy {
     );
   }
 
+  // ── Lifecycle Hooks ────────────────────────────────────────
+  constructor() {
+    console.log('[1] constructor() — ListeContacts créé');
+    // NE PAS accéder aux @Input ici !
+  }
+
+  ngOnInit(): void {
+    console.log('[2] ngOnInit() — ListeContacts initialisé');
+    console.log(`    Contacts reçus : ${this.contacts.length}`);
+    this.dateChargement = new Date().toLocaleTimeString('fr-FR');
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['contacts']) {
+      const avant  = changes['contacts'].previousValue;
+      const apres  = changes['contacts'].currentValue;
+      const premier = changes['contacts'].firstChange;
+
+      console.log('ngOnChanges() appelé');
+      console.log('  Premier appel ?', premier);
+      console.log('  Avant :', avant?.length ?? 0, 'contact(s)');
+      console.log('  Après :', apres?.length ?? 0, 'contact(s)');
+
+      if (!premier) this.nombreAjouts++;
+    }
+  }
+
+  ngOnDestroy(): void {
+    console.log('[3] ngOnDestroy() — ListeContacts détruit — nettoyage');
+  }
+
+  // ── Méthode de suppression ─────────────────────────────────
   supprimer(index: number): void {
     if (confirm('Confirmer la suppression ?')) {
       this.contactSupprime.emit(index);
     }
   }
-
 }
